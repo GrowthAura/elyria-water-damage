@@ -89,6 +89,34 @@ function Blocks({ blocks }) {
   );
 }
 
+// Contact form kept exactly as-is from components/LinkedPage.js
+// (doc: fields Name, Phone, Address, Describe the water damage,
+// Submit — "(same as now)"). Static export has no handler: method
+// POST to the same URL, no success messaging faked.
+function ContactForm() {
+  return (
+    <form className="contact-form" id="contact-form" method="POST">
+      <div className="field">
+        <label htmlFor="contact-name">Name</label>
+        <input id="contact-name" name="name" type="text" autoComplete="name" required />
+      </div>
+      <div className="field">
+        <label htmlFor="contact-phone">Phone</label>
+        <input id="contact-phone" name="phone" type="tel" autoComplete="tel" required />
+      </div>
+      <div className="field">
+        <label htmlFor="contact-address">Address</label>
+        <input id="contact-address" name="address" type="text" autoComplete="street-address" required />
+      </div>
+      <div className="field">
+        <label htmlFor="contact-damage">Describe the Water Damage</label>
+        <textarea id="contact-damage" name="describe-the-water-damage" required />
+      </div>
+      <button type="submit" className="btn btn-call">Submit</button>
+    </form>
+  );
+}
+
 function CallButton() {
   return (
     <div className="hero-cta">
@@ -224,6 +252,16 @@ export default function Phase2Page({ page }) {
             <div className="wrap prose">
               <h2>{section.h2}</h2>
               <Blocks blocks={section.blocks} />
+              {section.form ? (
+                <>
+                  <ContactForm />
+                  {section.formNote ? (
+                    <p>
+                      <PhoneLinked text={section.formNote} />
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
             </div>
           </section>
         );

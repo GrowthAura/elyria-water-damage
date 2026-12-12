@@ -356,8 +356,8 @@ li::marker { color: var(--teal); }
    teal #0A6B60 on #0B3B3A = 1.93:1 (Audit A, 3 links on 2 pages). Gold-light
    #F2C14E on #0B3B3A measures 7.36:1 (computed, well above AA 4.5:1).
    Scoped to <p> links only, so the tel buttons (.hero-cta .btn) are untouched. */
-.final-cta p a { color: #f2c14e; }
-.final-cta p a:hover { color: #fff; }
+.final-cta p a, .final-cta li a { color: #f2c14e; }
+.final-cta p a:hover, .final-cta li a:hover { color: #fff; }
 .final-cta .hero-cta { justify-content: flex-start; }
 .final-cta .hero-cta .btn { flex: none; width: min(372px, 100%); }
 
