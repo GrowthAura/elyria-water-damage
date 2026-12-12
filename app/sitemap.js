@@ -42,7 +42,7 @@ function imagesFor(route) {
 }
 
 export default function sitemap() {
-  // Consolidation Phase 1 (2026-12-12): sitemap lists ONLY the 20
+  // Consolidation Phase 1 (2026-12-12): sitemap lists ONLY the 19
   // surviving pages. Survivors keep their EXISTING lastmod (content
   // unchanged in Phase 1) — the date is computed from the route's
   // ORIGINAL index in the 40-route order, then removed routes are

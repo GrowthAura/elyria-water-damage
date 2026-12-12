@@ -14,7 +14,7 @@ export async function GET() {
     ``,
     `## Pages`,
     ``,
-    // Consolidation Phase 1: only the 20 surviving pages are listed.
+    // Consolidation Phase 1: only the 19 surviving pages are listed.
     ...ALL_ROUTES.filter(isSurvivorRoute).map(
       (r) => `- ${r === "/" ? SITE_URL : SITE_URL + r}`
     ),

@@ -64,11 +64,11 @@ export default function Header() {
           </span>
         </a>
         <nav className={`main-nav${open ? " open" : ""}`} id="main-nav" aria-label="Main navigation">
-          {/* Services menu: ONLY the 7 most important services (HEADER_SERVICES,
-              doc tab titles, same labels as the footer). The other 18 services
-              live in the footer only. Desktop: click opens a panel under the
-              button. Mobile: the same button expands an accordion inside the
-              hamburger panel. */}
+          {/* Menu (doc §13, Round D 2026-12-13): Home, Services (all 10
+              surviving services), About, Contact, call button. Desktop:
+              click opens a panel under the button. Mobile: the same
+              button expands an accordion inside the hamburger panel. */}
+          <a href="/" onClick={closeAll}>Home</a>
           <div className="nav-dropdown" ref={dropRef}>
             <button
               type="button"
@@ -84,30 +84,10 @@ export default function Header() {
               {HEADER_SERVICES.map((s) => (
                 <a key={s.href} href={s.href} onClick={closeAll}>{s.label}</a>
               ))}
-              <a
-                className="nav-drop-all"
-                href="#footer-services"
-                onClick={(e) => {
-                  // Native anchor jump would fail: closeAll hides the panel
-                  // (display:none) before the browser's default scroll runs,
-                  // leaving the target with no layout box. Scroll by hand.
-                  // Deferred 50ms: the menu's body-scroll lock is only
-                  // released after React commits the close, so an immediate
-                  // scrollIntoView would be clamped while overflow is hidden.
-                  e.preventDefault();
-                  closeAll();
-                  setTimeout(() => {
-                    document.getElementById("footer-services")?.scrollIntoView();
-                  }, 50);
-                }}
-              >
-                All Services ↓
-              </a>
             </div>
           </div>
           <a href="/about" onClick={closeAll}>About</a>
           <a href="/contact" onClick={closeAll}>Contact</a>
-          <a href="/blog/water-damage-restoration-cost-elyria" onClick={closeAll}>Blog</a>
         </nav>
         <button
           className="nav-toggle"

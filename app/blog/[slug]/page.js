@@ -8,8 +8,8 @@ import Phase2Page from "../../../components/Phase2Page";
 import { heroDimsFor, bodyDimsFor } from "../../../lib/imageVariants";
 
 export function generateStaticParams() {
-  // Consolidation Phase 1: only the 7 surviving blog posts are built;
-  // the 5 merged posts 301 via _redirects. See lib/consolidation.js.
+  // Consolidation Phase 1: only the 6 surviving blog posts are built;
+  // the 6 merged posts 301 via _redirects. See lib/consolidation.js.
   return FULL_BLOG_PAGES.filter((p) => isSurvivorSlug(p.slug)).map((p) => ({
     slug: p.slug.replace(/^blog\//, ""),
   }));
