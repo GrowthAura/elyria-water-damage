@@ -467,7 +467,7 @@ li::marker { color: var(--teal); }
   }
   .main-nav.open a { padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
   /* Services dropdown becomes an accordion inside the hamburger panel. */
-  .nav-dropdown { width: 100%; }
+  .nav-dropdown { display: block; width: 100%; }
   .nav-drop-btn {
     width: 100%; justify-content: space-between;
     padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,.08);
