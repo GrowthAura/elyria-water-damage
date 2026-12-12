@@ -1,4 +1,5 @@
-import { ALL_ROUTES, SITE_URL, SERVICES } from "../lib/data";
+import { ALL_ROUTES, SITE_URL } from "../lib/data";
+import { HOME_SERVICES } from "../lib/homepage-phase2";
 import { FULL_PAGE_BY_SLUG } from "../lib/pages-full";
 import { isSurvivorRoute } from "../lib/consolidation";
 
@@ -12,12 +13,12 @@ const LASTMOD_YESTERDAY = "2026-11-16";
 // so the 2026-11-16 half is the homepage + first 19 services.)
 
 // Images per route (absolute URLs) for the image sitemap: the page's hero
-// plus its body images; the homepage also lists its 9 service-card images.
+// plus its body images; the homepage also lists its 10 service-card images.
 function imagesFor(route) {
   if (route === "/") {
     const imgs = ["/images/hero-home.webp"];
-    for (const s of SERVICES) {
-      if (s.cardImage) imgs.push(s.cardImage);
+    for (const s of HOME_SERVICES) {
+      if (s.image) imgs.push(s.image);
     }
     return imgs;
   }
@@ -41,7 +42,9 @@ export default function sitemap() {
     // Next.js MetadataRoute.Sitemap field is `lastModified` (NOT `lastmod` —
     // an unknown `lastmod` key is silently dropped from the emitted XML).
     url: route === "/" ? SITE_URL : SITE_URL + route,
-    lastModified: idx < 20 ? LASTMOD_YESTERDAY : LASTMOD_TODAY,
+    // Phase 2 homepage copy updated 2026-12-13; other survivors keep
+    // their existing Phase 1 dates until their own copy updates land.
+    lastModified: route === "/" ? "2026-12-13" : idx < 20 ? LASTMOD_YESTERDAY : LASTMOD_TODAY,
     changeFrequency: route === "/" ? "weekly" : "monthly",
     priority: route === "/" ? 1.0 : 0.8,
     images: imagesFor(route).map((src) => SITE_URL + src),

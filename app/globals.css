@@ -165,6 +165,9 @@ li::marker { color: var(--teal); }
   background: linear-gradient(90deg, rgba(8, 46, 45, 0.95) 0%, rgba(8, 46, 45, 0.85) 55%, rgba(8, 46, 45, 0.62) 100%);
 }
 .hero-inner { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 96px 24px 104px; }
+.hero-home .hero-media::after { background: linear-gradient(90deg, rgba(8, 46, 45, 0.90) 0%, rgba(8, 46, 45, 0.74) 55%, rgba(8, 46, 45, 0.42) 100%); }
+.hero-credit { position: absolute; right: 12px; bottom: 10px; z-index: 3; margin: 0; padding: 3px 8px; border-radius: 999px; background: rgba(8, 46, 45, 0.72); color: #e3efea; font-size: 12px; line-height: 1.4; }
+.hero-credit a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 .hero-inner .eyebrow { color: var(--gold-light); }
 /* Cycle 3: H1 + intro run full hero width (was 24ch / 50ch). */
 .hero h1 { color: #fff; max-width: none; margin-bottom: 20px; }
@@ -352,7 +355,7 @@ li::marker { color: var(--teal); }
 .final-cta p a { color: #f2c14e; }
 .final-cta p a:hover { color: #fff; }
 .final-cta .hero-cta { justify-content: flex-start; }
-.final-cta .hero-cta .btn { flex: 0 1 372px; }
+.final-cta .hero-cta .btn { flex: none; width: min(372px, 100%); }
 
 /* breadcrumb */
 .breadcrumb { font-size: 17px; color: var(--muted); padding: 18px 0 0; }
