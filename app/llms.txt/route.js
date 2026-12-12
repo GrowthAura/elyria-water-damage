@@ -1,4 +1,5 @@
 import { ALL_ROUTES, SITE_URL, META, PHONE, CITY, ZIP } from "../../lib/data";
+import { isSurvivorRoute } from "../../lib/consolidation";
 
 export const dynamic = "force-static";
 
@@ -13,7 +14,10 @@ export async function GET() {
     ``,
     `## Pages`,
     ``,
-    ...ALL_ROUTES.map((r) => `- ${r === "/" ? SITE_URL : SITE_URL + r}`),
+    // Consolidation Phase 1: only the 20 surviving pages are listed.
+    ...ALL_ROUTES.filter(isSurvivorRoute).map(
+      (r) => `- ${r === "/" ? SITE_URL : SITE_URL + r}`
+    ),
     ``,
   ];
   return new Response(lines.join("\n"), {

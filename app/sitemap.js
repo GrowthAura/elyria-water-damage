@@ -1,5 +1,6 @@
 import { ALL_ROUTES, SITE_URL, SERVICES } from "../lib/data";
 import { FULL_PAGE_BY_SLUG } from "../lib/pages-full";
+import { isSurvivorRoute } from "../lib/consolidation";
 
 export const dynamic = "force-static";
 
@@ -31,6 +32,11 @@ function imagesFor(route) {
 }
 
 export default function sitemap() {
+  // Consolidation Phase 1 (2026-12-12): sitemap lists ONLY the 20
+  // surviving pages. Survivors keep their EXISTING lastmod (content
+  // unchanged in Phase 1) — the date is computed from the route's
+  // ORIGINAL index in the 40-route order, then removed routes are
+  // filtered out. Fresh dates come with Phase 2 content updates.
   return ALL_ROUTES.map((route, idx) => ({
     // Next.js MetadataRoute.Sitemap field is `lastModified` (NOT `lastmod` —
     // an unknown `lastmod` key is silently dropped from the emitted XML).
@@ -39,5 +45,8 @@ export default function sitemap() {
     changeFrequency: route === "/" ? "weekly" : "monthly",
     priority: route === "/" ? 1.0 : 0.8,
     images: imagesFor(route).map((src) => SITE_URL + src),
-  }));
+    _route: route,
+  }))
+    .filter((entry) => isSurvivorRoute(entry._route))
+    .map(({ _route, ...entry }) => entry);
 }

@@ -1,11 +1,17 @@
 import { notFound } from "next/navigation";
 import { SITE_URL } from "../../lib/data";
 import { FULL_ROOT_PAGES, FULL_PAGE_BY_SLUG } from "../../lib/pages-full";
+import { isSurvivorSlug } from "../../lib/consolidation";
 import LinkedPage from "../../components/LinkedPage";
 import { heroDimsFor } from "../../lib/imageVariants";
 
 export function generateStaticParams() {
-  return FULL_ROOT_PAGES.map((p) => ({ slug: p.slug }));
+  // Consolidation Phase 1: only the 12 surviving root pages are built
+  // (10 services + About + Contact); merged pages 301 via _redirects,
+  // /mobile-home-water-damage 410s in middleware. See lib/consolidation.js.
+  return FULL_ROOT_PAGES.filter((p) => isSurvivorSlug(p.slug)).map((p) => ({
+    slug: p.slug,
+  }));
 }
 
 export async function generateMetadata({ params }) {

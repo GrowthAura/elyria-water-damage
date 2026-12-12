@@ -1,11 +1,16 @@
 import { notFound } from "next/navigation";
 import { SITE_URL } from "../../../lib/data";
 import { FULL_BLOG_PAGES, FULL_PAGE_BY_SLUG } from "../../../lib/pages-full";
+import { isSurvivorSlug } from "../../../lib/consolidation";
 import LinkedPage from "../../../components/LinkedPage";
 import { heroDimsFor } from "../../../lib/imageVariants";
 
 export function generateStaticParams() {
-  return FULL_BLOG_PAGES.map((p) => ({ slug: p.slug.replace(/^blog\//, "") }));
+  // Consolidation Phase 1: only the 7 surviving blog posts are built;
+  // the 5 merged posts 301 via _redirects. See lib/consolidation.js.
+  return FULL_BLOG_PAGES.filter((p) => isSurvivorSlug(p.slug)).map((p) => ({
+    slug: p.slug.replace(/^blog\//, ""),
+  }));
 }
 
 export async function generateMetadata({ params }) {

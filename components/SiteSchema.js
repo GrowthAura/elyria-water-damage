@@ -4,15 +4,20 @@
 // doc; no priceRange (not in the doc), no invented facts.
 import { PHONE, SITE_URL, META } from "../lib/data";
 import { FULL_PAGES } from "../lib/pages-full";
+import { isSurvivorSlug } from "../lib/consolidation";
 
-// OPT-C4 FIX-2 O-1 (2026-11-16): hasOfferCatalog — the 25 services, name +
+// OPT-C4 FIX-2 O-1 (2026-11-16): hasOfferCatalog — the services, name +
 // URL copied verbatim from the existing Service nodes (page.h1 + the
 // Service node's url, SITE_URL + "/" + slug). Rendered ONLY on the
-// homepage (SiteSchema prop hasOfferCatalog), never on the other 39 pages.
+// homepage (SiteSchema prop hasOfferCatalog), never on the other pages.
 // No catalog "name": none is stated in the doc, so none is invented.
+// Consolidation Phase 1 (2026-12-12): catalog lists only the 10
+// surviving services (was 25) so schema never points at removed pages.
 const offerCatalogSchema = {
   "@type": "OfferCatalog",
-  itemListElement: FULL_PAGES.filter((p) => p.kind === "service").map(
+  itemListElement: FULL_PAGES.filter(
+    (p) => p.kind === "service" && isSurvivorSlug(p.slug)
+  ).map(
     (p) => ({
       "@type": "Offer",
       itemOffered: {
