@@ -89,13 +89,22 @@ function Blocks({ blocks }) {
   );
 }
 
-// Contact form kept exactly as-is from components/LinkedPage.js
+// Contact form fields kept exactly as-is from components/LinkedPage.js
 // (doc: fields Name, Phone, Address, Describe the water damage,
-// Submit — "(same as now)"). Static export has no handler: method
-// POST to the same URL, no success messaging faked.
+// Submit — "(same as now)"). Round D owner addition (2026-12-13):
+// submissions go to the owner's inbox via FormSubmit, same pattern as
+// his other sites. Visible fields/labels unchanged; hidden fields only.
 function ContactForm() {
   return (
-    <form className="contact-form" id="contact-form" method="POST">
+    <form
+      className="contact-form"
+      id="contact-form"
+      action="https://formsubmit.co/noorullahchhachher3@gmail.com"
+      method="POST"
+    >
+      <input type="hidden" name="_subject" value="New Elyria Water Damage Website Lead" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
       <div className="field">
         <label htmlFor="contact-name">Name</label>
         <input id="contact-name" name="name" type="text" autoComplete="name" required />
