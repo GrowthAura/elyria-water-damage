@@ -1,0 +1,45 @@
+# Consolidation (owner order 2026-12-12; cost blog added 2026-12-13):
+# 20 merged pages -> 301 to their survivor, both no-slash and slash forms.
+# Plan: qa/consolidation-plan-2026-12-12.md. The merged pages are removed
+# from the build (static files would win over _redirects on Cloudflare
+# Pages). /mobile-home-water-damage is 410 via middleware (no 410 here).
+/blog/restoration-company-vs-plumber / 301
+/blog/restoration-company-vs-plumber/ / 301
+/blog/first-steps-after-water-damage /emergency-water-extraction 301
+/blog/first-steps-after-water-damage/ /emergency-water-extraction 301
+/structural-drying /water-mitigation 301
+/structural-drying/ /water-mitigation 301
+/hardwood-floor-water-damage /water-mitigation 301
+/hardwood-floor-water-damage/ /water-mitigation 301
+/carpet-water-damage /water-mitigation 301
+/carpet-water-damage/ /water-mitigation 301
+/finished-basement-water-damage /flooded-basement-cleanup 301
+/finished-basement-water-damage/ /flooded-basement-cleanup 301
+/basement-seepage-water-damage /flooded-basement-cleanup 301
+/basement-seepage-water-damage/ /flooded-basement-cleanup 301
+/sump-pump-failure-cleanup /flooded-basement-cleanup 301
+/sump-pump-failure-cleanup/ /flooded-basement-cleanup 301
+/crawl-space-water-damage /flooded-basement-cleanup 301
+/crawl-space-water-damage/ /flooded-basement-cleanup 301
+/floor-drain-backup-cleanup /sewage-backup-cleanup 301
+/floor-drain-backup-cleanup/ /sewage-backup-cleanup 301
+/blog/does-insurance-cover-sewer-backup-ohio /sewage-backup-cleanup 301
+/blog/does-insurance-cover-sewer-backup-ohio/ /sewage-backup-cleanup 301
+/water-heater-leak-water-damage /burst-pipe-water-damage 301
+/water-heater-leak-water-damage/ /burst-pipe-water-damage 301
+/appliance-leak-water-damage /burst-pipe-water-damage 301
+/appliance-leak-water-damage/ /burst-pipe-water-damage 301
+/vacant-home-water-damage /burst-pipe-water-damage 301
+/vacant-home-water-damage/ /burst-pipe-water-damage 301
+/mold-inspection-testing /mold-remediation 301
+/mold-inspection-testing/ /mold-remediation 301
+/blog/how-fast-mold-grows-after-basement-flood /mold-remediation 301
+/blog/how-fast-mold-grows-after-basement-flood/ /mold-remediation 301
+/rental-property-water-damage /commercial-water-damage 301
+/rental-property-water-damage/ /commercial-water-damage 301
+/blog/flood-vs-water-damage-insurance-ohio /water-damage-insurance-claim-help 301
+/blog/flood-vs-water-damage-insurance-ohio/ /water-damage-insurance-claim-help 301
+/ceiling-water-damage-repair /ice-dam-roof-leak-water-damage 301
+/ceiling-water-damage-repair/ /ice-dam-roof-leak-water-damage 301
+/blog/water-damage-restoration-cost-elyria /water-damage-insurance-claim-help 301
+/blog/water-damage-restoration-cost-elyria/ /water-damage-insurance-claim-help 301
