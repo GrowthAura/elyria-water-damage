@@ -172,6 +172,10 @@ li::marker { color: var(--teal); }
 /* Cycle 3: H1 + intro run full hero width (was 24ch / 50ch). */
 .hero h1 { color: #fff; max-width: none; margin-bottom: 20px; }
 .hero p.hero-intro { color: #e3efea; max-width: none; font-size: 19px; line-height: 1.75; margin-bottom: 30px; }
+/* Phase 2 (2026-12-13): phone numbers inside hero intro copy are tel:
+   links; teal-link on the dark hero scrim is unreadable, use the same
+   gold as .final-cta links. */
+.hero p.hero-intro a { color: #f2c14e; }
 /* Equal-share hero buttons (design round): both buttons flex:1 inside a
    780px container (Cycle 3: was 640px — the hero text is full-width now,
    so the CTA row widens to match), so Button 1 and Button 2 are always

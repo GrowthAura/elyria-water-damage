@@ -2,6 +2,7 @@ import { ALL_ROUTES, SITE_URL } from "../lib/data";
 import { HOME_SERVICES } from "../lib/homepage-phase2";
 import { FULL_PAGE_BY_SLUG } from "../lib/pages-full";
 import { isSurvivorRoute } from "../lib/consolidation";
+import { PHASE2_PAGES, PHASE2_LASTMOD } from "../lib/phase2-registry";
 
 export const dynamic = "force-static";
 
@@ -19,6 +20,14 @@ function imagesFor(route) {
     const imgs = ["/images/hero-home.webp"];
     for (const s of HOME_SERVICES) {
       if (s.image) imgs.push(s.image);
+    }
+    return imgs;
+  }
+  const phase2 = PHASE2_PAGES[route.slice(1)];
+  if (phase2) {
+    const imgs = [phase2.hero.image];
+    for (const s of phase2.sections) {
+      if (s.image) imgs.push(s.image.src);
     }
     return imgs;
   }
@@ -42,9 +51,11 @@ export default function sitemap() {
     // Next.js MetadataRoute.Sitemap field is `lastModified` (NOT `lastmod` —
     // an unknown `lastmod` key is silently dropped from the emitted XML).
     url: route === "/" ? SITE_URL : SITE_URL + route,
-    // Phase 2 homepage copy updated 2026-12-13; other survivors keep
-    // their existing Phase 1 dates until their own copy updates land.
-    lastModified: route === "/" ? "2026-12-13" : idx < 20 ? LASTMOD_YESTERDAY : LASTMOD_TODAY,
+    // Phase 2 copy updates land page by page from 2026-12-13; updated
+    // pages carry their update date, other survivors keep Phase 1 dates.
+    lastModified:
+      PHASE2_LASTMOD[route] ||
+      (route === "/" ? "2026-12-13" : idx < 20 ? LASTMOD_YESTERDAY : LASTMOD_TODAY),
     changeFrequency: route === "/" ? "weekly" : "monthly",
     priority: route === "/" ? 1.0 : 0.8,
     images: imagesFor(route).map((src) => SITE_URL + src),
