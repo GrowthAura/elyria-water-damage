@@ -102,23 +102,25 @@ li::marker { color: var(--teal); }
 .brand > span:last-child { line-height: 1.15; }
 .brand-sub { color: #a8c6be; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
 .main-nav { display: flex; gap: 2px; margin-left: auto; flex-wrap: nowrap; }
-.main-nav a {
+/* All four nav items (Home / Services / About / Contact) share ONE rule so
+   they read identical: same size, weight, padding, line-height, background.
+   No permanent pill on Services; hover/focus treatment is the same for all
+   four (owner order 2026-12-13). */
+.main-nav > a, .nav-drop-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: none; border: none; cursor: pointer; font-family: inherit;
   color: #dce9e5; text-decoration: none; font-size: 16px; font-weight: 500;
-  padding: 8px 8px; border-radius: 8px; white-space: nowrap;
+  line-height: 1.4; padding: 8px 8px; border-radius: 8px; white-space: nowrap;
 }
-.main-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.main-nav > a:hover, .nav-drop-btn:hover,
+.main-nav > a:focus-visible, .nav-drop-btn:focus-visible {
+  color: #fff; background: rgba(255, 255, 255, 0.1);
+}
 /* Services dropdown: only the 7 most important services (HEADER_SERVICES);
    the other 18 live in the footer only. Desktop: click opens a paper panel
    under the button. Mobile (<=1450px): the same button expands an accordion
    inside the hamburger panel (rules in the media query below). */
-.nav-dropdown { position: relative; }
-.nav-drop-btn {
-  background: none; border: none; cursor: pointer; font-family: inherit;
-  color: #dce9e5; font-size: 16px; font-weight: 500;
-  padding: 8px 8px; border-radius: 8px; white-space: nowrap;
-  display: flex; align-items: center; gap: 4px;
-}
-.nav-drop-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.nav-dropdown { position: relative; display: inline-flex; }
 .nav-chevron { font-size: 12px; transition: transform 0.15s ease; }
 .nav-drop-btn[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 .nav-drop-panel {
@@ -166,8 +168,6 @@ li::marker { color: var(--teal); }
 }
 .hero-inner { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 96px 24px 104px; }
 .hero-home .hero-media::after { background: linear-gradient(90deg, rgba(8, 46, 45, 0.90) 0%, rgba(8, 46, 45, 0.74) 55%, rgba(8, 46, 45, 0.42) 100%); }
-.hero-credit { position: absolute; right: 12px; bottom: 10px; z-index: 3; margin: 0; padding: 3px 8px; border-radius: 999px; background: rgba(8, 46, 45, 0.72); color: #e3efea; font-size: 12px; line-height: 1.4; }
-.hero-credit a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 .hero-inner .eyebrow { color: var(--gold-light); }
 /* Cycle 3: H1 + intro run full hero width (was 24ch / 50ch). */
 .hero h1 { color: #fff; max-width: none; margin-bottom: 20px; }

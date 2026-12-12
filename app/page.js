@@ -81,13 +81,6 @@ export default function HomePage() {
           <p className="hero-intro">{HOME_HERO.intro}</p>
           <CallButton />
         </div>
-        {/* CC BY 4.0 attribution for the hero photo (not doc copy). */}
-        <p className="hero-credit">
-          Photo:{" "}
-          <a href="https://idrycolumbus.com/free-restoration-photos/">iDry Columbus</a>
-          {" · "}
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        </p>
       </section>
 
       <div className="trust-band">
