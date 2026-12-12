@@ -100,7 +100,9 @@ function CallButton() {
 }
 
 export default function Phase2Page({ page }) {
-  const heroDims = heroDimsFor(page.hero.image) || { width: 1600, height: 900 };
+  const heroDims =
+    heroDimsFor(page.hero.image) ||
+    bodyDimsFor(page.hero.image) || { width: 1600, height: 900 };
   const crumbRest = page.breadcrumb.replace(/^Home\s*\/\s*/, "");
   const bodySections = page.sections.filter((s) => !s.closing);
   const closingSection = page.sections.find((s) => s.closing);

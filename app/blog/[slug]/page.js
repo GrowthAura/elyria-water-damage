@@ -5,7 +5,7 @@ import { isSurvivorSlug } from "../../../lib/consolidation";
 import { PHASE2_PAGES } from "../../../lib/phase2-registry";
 import LinkedPage from "../../../components/LinkedPage";
 import Phase2Page from "../../../components/Phase2Page";
-import { heroDimsFor } from "../../../lib/imageVariants";
+import { heroDimsFor, bodyDimsFor } from "../../../lib/imageVariants";
 
 export function generateStaticParams() {
   // Consolidation Phase 1: only the 7 surviving blog posts are built;
@@ -20,7 +20,9 @@ export async function generateMetadata({ params }) {
   // Phase 2 pages carry their own doc title/meta/hero.
   const phase2 = PHASE2_PAGES["blog/" + slug];
   if (phase2) {
-    const heroDims = heroDimsFor(phase2.hero.image) || { width: 1600, height: 900 };
+    const heroDims =
+      heroDimsFor(phase2.hero.image) ||
+      bodyDimsFor(phase2.hero.image) || { width: 1600, height: 900 };
     return {
       title: phase2.title,
       description: phase2.description,
